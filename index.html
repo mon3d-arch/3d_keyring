@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹 3D 키링 커스텀</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="canvas-container"></div>
+
+<div id="customizer-panel">
+    <h1>키링 커스터마이징</h1>
+    <div class="control-group">
+        <h3>1. 모양 선택</h3>
+        <select id="shape-select">
+            <option value="box">사각형</option>
+            <option value="circle">원형</option>
+        </select>
+    </div>
+    <div class="control-group">
+        <h3>2. 이미지 업로드</h3>
+        <input type="file" id="image-upload" accept="image/png, image/jpeg" />
+        <div class="status" id="image-status">이미지를 선택하세요</div>
+
+        <h3>이미지 크기</h3>
+        <div class="range-container">
+            <input type="range" id="image-size-input" min="0.2" max="2.0" step="0.1" value="1.0">
+            <span id="image-size-value">1.0</span>
+        </div>
+
+        <div class="button-group">
+            <button id="remove-image-button">이미지 삭제</button>
+        </div>
+    </div>
+    <div class="control-group">
+        <h3>3. 색상 선택</h3>
+        <input type="color" id="color-picker" value="#ffd700">
+    </div>
+    <div class="control-group">
+        <h3>4. 텍스트 입력</h3>
+        <input type="text" id="text-input" placeholder="문구를 입력하세요" />
+
+        <h3>텍스트 색상</h3>
+        <input type="color" id="text-color-picker" value="#000000">
+
+        <h3>텍스트 글꼴</h3>
+        <select id="font-select">
+            <option value="Arial">Arial (기본)</option>
+            <option value="nanum">나눔스퀘어 Bold</option>
+            <option value="noto">Noto Sans KR</option>
+        </select>
+
+        <h3>텍스트 크기</h3>
+        <div class="range-container">
+            <input type="range" id="size-input" min="0.1" max="0.8" step="0.05" value="0.3">
+            <span id="size-value">0.3</span>
+        </div>
+
+        <div class="button-group">
+        <button id="remove-text-button">텍스트 삭제</button>
+        </div>
+    </div>
+    <div class="control-group">
+        <h3>기타 기능</h3>
+        <div class="button-group">
+            <button id="front-view-button">정면 보기</button>
+            <button id="zoom-in-button">확대 (+)</button>
+            <button id="zoom-out-button">축소 (-)</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
